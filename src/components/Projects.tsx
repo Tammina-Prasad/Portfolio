@@ -76,6 +76,18 @@ export const Projects = () => {
                       {project.highlight || "Engineering"}
                     </span>
                     <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-1 rounded-md text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
+                          aria-label={`Open live site: ${project.title}`}
+                          title="Open live site"
+                        >
+                          <ExternalLink size={15} />
+                        </a>
+                      )}
                       <a
                         href={project.repo}
                         target="_blank"
@@ -98,17 +110,19 @@ export const Projects = () => {
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  aria-label={`Live Preview: ${project.title}`}
-                  className="self-start mb-3 rounded-lg border border-blue-500/30 px-3 py-1.5 text-sm font-medium text-blue-700 dark:text-blue-300 hover:bg-blue-500/10"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    openPreview(project);
-                  }}
-                >
-                  Live Preview
-                </button>
+                {!project.liveUrl && (
+                  <button
+                    type="button"
+                    aria-label={`Live Preview: ${project.title}`}
+                    className="self-start mb-3 rounded-lg border border-blue-500/30 px-3 py-1.5 text-sm font-medium text-blue-700 dark:text-blue-300 hover:bg-blue-500/10"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      openPreview(project);
+                    }}
+                  >
+                    Live Preview
+                  </button>
+                )}
                 <div className="flex flex-wrap gap-1.5 pt-3 border-t border-zinc-200 dark:border-zinc-900">
                   {project.tags.slice(0, 4).map((tag) => (
                     <span
