@@ -110,19 +110,6 @@ export const Projects = () => {
                   </p>
                 </div>
 
-                {!project.liveUrl && (
-                  <button
-                    type="button"
-                    aria-label={`Live Preview: ${project.title}`}
-                    className="self-start mb-3 rounded-lg border border-blue-500/30 px-3 py-1.5 text-sm font-medium text-blue-700 dark:text-blue-300 hover:bg-blue-500/10"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      openPreview(project);
-                    }}
-                  >
-                    Live Preview
-                  </button>
-                )}
                 <div className="flex flex-wrap gap-1.5 pt-3 border-t border-zinc-200 dark:border-zinc-900">
                   {project.tags.slice(0, 4).map((tag) => (
                     <span

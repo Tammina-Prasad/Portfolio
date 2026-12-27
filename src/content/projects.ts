@@ -13,6 +13,21 @@ export interface Project {
 
 export const allProjects: Project[] = [
   {
+    title: "CodeAtlas",
+    category: "ai",
+    tagline: "AI assistant for exploring codebases",
+    description: "Ask questions about a codebase and get answers grounded in relevant source files.",
+    features: [
+      "Parses source code with Tree-sitter and retrieves relevant snippets with FAISS.",
+      "Uses Groq to answer questions with context from the repository.",
+    ],
+    tags: ["RAG", "Tree-sitter", "FAISS", "Groq"],
+    preview: [],
+    repo: "https://github.com/Tammina-Prasad/CodeAtlas",
+    liveUrl: "https://codeatlas-4s1m.onrender.com/",
+    highlight: "Applied AI",
+  },
+  {
     title: "Vendor Supplier Connect",
     category: "fullstack",
     tagline: "B2B marketplace with AI-powered product discovery",
